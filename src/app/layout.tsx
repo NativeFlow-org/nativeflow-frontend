@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "NativeFlow — Decentralized Subscription Protocol",
+  description:
+    "NativeFlow is a decentralized subscription protocol on Stellar. Subscribe, manage payments, and automate recurring charges with smart contracts on Soroban.",
+  keywords: [
+    "NativeFlow",
+    "Stellar",
+    "Soroban",
+    "decentralized subscriptions",
+    "Web3 payments",
+    "DeFi",
+    "recurring payments",
+  ],
+  openGraph: {
+    title: "NativeFlow — Decentralized Subscription Protocol",
+    description:
+      "Subscribe and manage recurring payments on the Stellar network with NativeFlow.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`${inter.variable} h-full antialiased dark`}>
+      <body className="min-h-full flex flex-col bg-[#0a0a0f] text-gray-100">
+        {children}
+      </body>
+    </html>
+  );
+}
