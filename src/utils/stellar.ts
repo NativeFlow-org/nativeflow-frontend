@@ -32,6 +32,23 @@ import {
 // ---------------------------------------------------------------------------
 const server = new rpc.Server(SOROBAN_RPC_URL);
 
+// Basic validators for Stellar keys and Soroban contract/token IDs
+function isValidStellarPublicKey(key: string): boolean {
+  // Stellar ed25519 public keys typically start with 'G' and are 56 chars long (base32)
+  return typeof key === 'string' && /^G[A-Z2-7]{55}$/.test(key);
+}
+
+function isValidContractId(id: string): boolean {
+  // Soroban contract IDs and token addresses are base32 (56 chars) — allow any base32 string of length 56
+  return typeof id === 'string' && /^[A-Z2-7]{56}$/.test(id);
+}
+
+function validateAmount(amount: bigint): void {
+  if (typeof amount !== 'bigint' || amount <= BigInt(0)) {
+    throw new Error('Amount must be a positive bigint');
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Wallet helpers
 // ---------------------------------------------------------------------------
@@ -106,6 +123,11 @@ async function buildSignAndSubmit(
   method: string,
   args: xdr.ScVal[]
 ): Promise<rpc.Api.GetTransactionResponse> {
+  // Basic validation
+  if (!isValidStellarPublicKey(sourcePublicKey)) {
+    throw new Error('Invalid source public key');
+  }
+
   // 1. Fetch the source account from Soroban RPC
   const sourceAccount = await server.getAccount(sourcePublicKey);
 
@@ -118,48 +140,61 @@ async function buildSignAndSubmit(
     .setTimeout(TX_TIMEOUT_SEC)
     .build();
 
-  // 3. Simulate to get the prepared (resource-estimated) transaction
-  const simulated = await server.simulateTransaction(tx);
+  try {
+    // 3. Simulate to get the prepared (resource-estimated) transaction
+    const simulated = await server.simulateTransaction(tx);
 
-  if (rpc.Api.isSimulationError(simulated)) {
-    throw new Error(
-      `Transaction simulation failed: ${simulated.error}`
-    );
+    if (rpc.Api.isSimulationError(simulated)) {
+      console.error('Transaction simulation details:', simulated);
+      throw new Error('Transaction simulation failed (see console for details)');
+    }
+
+    const preparedTx = rpc.assembleTransaction(tx, simulated).build();
+
+    // 4. Sign with Freighter
+    const signed = await signTransaction(preparedTx.toXDR(), {
+      networkPassphrase: NETWORK_PASSPHRASE,
+    });
+
+    if (signed.error || !signed.signedTxXdr) {
+      console.error('Freighter signing error:', signed);
+      throw new Error('Failed to sign transaction with Freighter');
+    }
+
+    // 5. Submit to the network
+    const txToSubmit = TransactionBuilder.fromXDR(signed.signedTxXdr, NETWORK_PASSPHRASE);
+    const sendResponse = await server.sendTransaction(txToSubmit);
+
+    if (sendResponse.status === 'ERROR') {
+      console.error('Transaction submission error:', sendResponse);
+      throw new Error('Transaction submission failed');
+    }
+
+    // 6. Poll for the result with timeout
+    let getResponse = await server.getTransaction(sendResponse.hash);
+    const MAX_ATTEMPTS = 60; // ~90 seconds at 1500ms interval
+    let attempts = 0;
+    while (getResponse.status === 'NOT_FOUND' && attempts < MAX_ATTEMPTS) {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      getResponse = await server.getTransaction(sendResponse.hash);
+      attempts++;
+    }
+
+    if (getResponse.status === 'NOT_FOUND') {
+      console.error('Transaction not found after polling timeout:', sendResponse.hash);
+      throw new Error('Transaction not found after polling timeout');
+    }
+
+    if (getResponse.status === 'FAILED') {
+      console.error('Transaction failed on-chain:', getResponse);
+      throw new Error('Transaction failed on-chain');
+    }
+
+    return getResponse;
+  } catch (err) {
+    console.error('buildSignAndSubmit error:', err);
+    throw err instanceof Error ? err : new Error('Unexpected error during transaction');
   }
-
-  const preparedTx = rpc.assembleTransaction(tx, simulated).build();
-
-  // 4. Sign with Freighter
-  const signed = await signTransaction(preparedTx.toXDR(), {
-    networkPassphrase: NETWORK_PASSPHRASE,
-  });
-
-  if (signed.error || !signed.signedTxXdr) {
-    throw new Error(`Freighter signing error: ${signed.error}`);
-  }
-
-  // 5. Submit to the network
-  const txToSubmit = TransactionBuilder.fromXDR(signed.signedTxXdr, NETWORK_PASSPHRASE);
-  const sendResponse = await server.sendTransaction(txToSubmit);
-
-  if (sendResponse.status === "ERROR") {
-    throw new Error(`Transaction submission failed: ${sendResponse.status}`);
-  }
-
-  // 6. Poll for the result
-  let getResponse = await server.getTransaction(sendResponse.hash);
-  while (getResponse.status === "NOT_FOUND") {
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    getResponse = await server.getTransaction(sendResponse.hash);
-  }
-
-  if (getResponse.status === "FAILED") {
-    throw new Error(
-      `Transaction failed on-chain. Hash: ${sendResponse.hash}`
-    );
-  }
-
-  return getResponse;
 }
 
 // ---------------------------------------------------------------------------
@@ -180,6 +215,15 @@ export async function approveTokenSpend(
   tokenAddress: string,
   amount: bigint
 ): Promise<rpc.Api.GetTransactionResponse> {
+  // Validate inputs
+  if (!isValidStellarPublicKey(publicKey)) {
+    throw new Error('Invalid public key');
+  }
+  if (!isValidContractId(tokenAddress)) {
+    throw new Error('Invalid token contract address');
+  }
+  validateAmount(amount);
+
   const tokenContract = new Contract(tokenAddress);
 
   // The SEP-41 / Soroban token `approve` function signature:
@@ -226,6 +270,21 @@ export interface SubscriptionParams {
 export async function subscribe(
   params: SubscriptionParams
 ): Promise<rpc.Api.GetTransactionResponse> {
+  // Validate inputs
+  if (!isValidStellarPublicKey(params.subscriber)) {
+    throw new Error('Invalid subscriber public key');
+  }
+  if (!isValidStellarPublicKey(params.merchant)) {
+    throw new Error('Invalid merchant public key');
+  }
+  if (!isValidContractId(params.tokenAddress)) {
+    throw new Error('Invalid token contract address');
+  }
+  validateAmount(params.amount);
+  if (!Number.isInteger(params.interval) || params.interval <= 0) {
+    throw new Error('Interval must be a positive integer (seconds)');
+  }
+
   const nativeflowContract = new Contract(NATIVEFLOW_CONTRACT_ID);
 
   const args: xdr.ScVal[] = [
@@ -297,7 +356,7 @@ export async function executeSubscriptionHandshake(
   });
 
   return {
-    approvalTxHash: (approvalResult as any).hash || "submitted",
-    subscriptionTxHash: (subscriptionResult as any).hash || "submitted",
+    approvalTxHash: (approvalResult && (approvalResult as any).hash) || "submitted",
+    subscriptionTxHash: (subscriptionResult && (subscriptionResult as any).hash) || "submitted",
   };
 }

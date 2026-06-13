@@ -56,7 +56,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setError(null);
 
     try {
-      if (!isFreighterAvailable()) {
+      const available = await isFreighterAvailable();
+      if (!available) {
         throw new Error(
           'Freighter wallet extension not detected. Please install Freighter to continue.',
         );
@@ -86,7 +87,13 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
     async function autoConnect() {
       // Only attempt if Freighter is present
-      if (!isFreighterAvailable()) return;
+      try {
+        const available = await isFreighterAvailable();
+        if (!available) return;
+      } catch {
+        // If the availability check fails, bail silently
+        return;
+      }
 
       setIsLoading(true);
 
