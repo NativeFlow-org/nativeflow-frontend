@@ -292,7 +292,7 @@ export async function subscribe(
     new Address(params.merchant).toScVal(),          // merchant
     new Address(params.tokenAddress).toScVal(),      // token
     nativeToScVal(params.amount, { type: "i128" }),  // amount
-    nativeToScVal(params.interval, { type: "u32" }), // interval (seconds)
+    nativeToScVal(params.interval, { type: "u64" }), // interval (seconds)
     nativeToScVal(params.keeperBounty, { type: "i128" }), // keeper_bounty
   ];
 
