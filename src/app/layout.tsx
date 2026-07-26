@@ -9,6 +9,12 @@ const inter = Inter({
   display: "swap",
 });
 
+const interMono = Inter({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "NativeFlow — Decentralized Subscription Protocol",
   description:
@@ -36,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased dark`}>
+    <html lang="en" className={`${inter.variable} ${interMono.variable} h-full antialiased dark`}>
       <body className="min-h-full flex flex-col bg-[#0a0a0f] text-gray-100">
         <ErrorBoundary>{children}</ErrorBoundary>
       </body>
