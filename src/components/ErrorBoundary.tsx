@@ -1,12 +1,16 @@
 import React from 'react';
 
+interface Props {
+  children?: React.ReactNode;
+}
+
 interface State {
   hasError: boolean;
   error?: Error | null;
 }
 
-export default class ErrorBoundary extends React.Component<{}, State> {
-  constructor(props: {}) {
+export default class ErrorBoundary extends React.Component<Props, State> {
+  constructor(props: Props) {
     super(props);
     this.state = { hasError: false, error: null };
   }
@@ -15,10 +19,7 @@ export default class ErrorBoundary extends React.Component<{}, State> {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error, info: any) {
-    // Log to console for developers; hook this into a remote logger if available
-    // Keep messages concise for users; avoid leaking internal details in UI
-    // eslint-disable-next-line no-console
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
     console.error('Unhandled error caught by ErrorBoundary:', error, info);
   }
 
@@ -34,6 +35,6 @@ export default class ErrorBoundary extends React.Component<{}, State> {
       );
     }
 
-    return this.props.children as React.ReactElement;
+    return this.props.children;
   }
 }
