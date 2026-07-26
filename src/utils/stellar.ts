@@ -356,7 +356,7 @@ export async function executeSubscriptionHandshake(
   });
 
   return {
-    approvalTxHash: (approvalResult && (approvalResult as any).hash) || "submitted",
-    subscriptionTxHash: (subscriptionResult && (subscriptionResult as any).hash) || "submitted",
+    approvalTxHash: approvalResult.hash,
+    subscriptionTxHash: subscriptionResult.hash,
   };
 }
