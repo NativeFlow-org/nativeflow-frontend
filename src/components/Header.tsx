@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useWallet } from '@/context/WalletContext';
 import AnimatedButton from '@/components/AnimatedButton';
 
@@ -12,21 +13,33 @@ export default function Header() {
   const { publicKey, isConnected, isLoading, error, connect, disconnect } = useWallet();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-xl border-b border-white/10">
+    <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-[#090b12]/80 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* ---- Left: Logo & Tagline ---- */}
-          <div className="flex items-center gap-3">
-            <span className="text-xl font-bold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent select-none">
-              NativeFlow
-            </span>
-            <span className="hidden sm:inline-block text-xs text-gray-500 tracking-wide">
-              Decentralized Subscriptions
-            </span>
-            <a href="/roadmap" className="ml-4 text-sm text-gray-300 hover:text-white transition">Roadmap</a>
+        <div className="flex h-20 items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <Link href="/" className="group flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-sm font-semibold tracking-tight text-white transition-colors group-hover:bg-white/10">
+                NF
+              </span>
+              <div className="leading-tight">
+                <div className="text-sm font-semibold tracking-[0.22em] text-white">NativeFlow</div>
+                <div className="text-[11px] uppercase tracking-[0.28em] text-gray-400">Recurring payments</div>
+              </div>
+            </Link>
+
+            <nav className="hidden items-center gap-6 lg:flex">
+              <a href="#surfaces" className="text-sm text-gray-300 transition-colors hover:text-white">
+                Surfaces
+              </a>
+              <a href="#surfaces" className="text-sm text-gray-300 transition-colors hover:text-white">
+                Product
+              </a>
+              <Link href="/roadmap" className="text-sm text-gray-300 transition-colors hover:text-white">
+                Roadmap
+              </Link>
+            </nav>
           </div>
 
-          {/* ---- Right: Wallet Button ---- */}
           <div className="flex items-center gap-3">
             {/* Error tooltip */}
             {error && (
@@ -74,10 +87,9 @@ export default function Header() {
             {!isLoading && !isConnected && (
               <AnimatedButton
                 onClick={connect}
-                className="group relative inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-purple-600 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition-all duration-300 hover:scale-[1.05] hover:shadow-purple-500/40 active:scale-[0.97]"
+                className="group relative inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_12px_40px_rgba(255,255,255,0.08)] transition-colors hover:bg-cyan-100"
               >
-                <span className="pointer-events-none absolute -inset-0.5 rounded-lg bg-gradient-to-r from-purple-500 to-cyan-500 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-60" />
-                <span className="relative">Connect Wallet</span>
+                <span className="relative">Connect wallet</span>
               </AnimatedButton>
             )}
           </div>
