@@ -208,24 +208,22 @@ export default function MerchantDashboard() {
   };
 
   return (
-    <section className="min-h-screen bg-gray-950 text-white px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-10">
+    <div className="space-y-10">
+      <div className="mx-auto max-w-7xl space-y-10">
         {/* -------------------------------------------------------- */}
         {/*  Header                                                   */}
         {/* -------------------------------------------------------- */}
         <div className="space-y-2">
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
-              Merchant Portal
-            </span>
+          <p className="text-xs uppercase tracking-[0.26em] text-violet-300/70">Merchant portal</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Manage revenue without losing the room.
           </h1>
-          <p className="text-gray-400 text-lg max-w-2xl">
-            Manage your subscription revenue, monitor active subscribers, and
-            integrate NativeFlow into your application.
+          <p className="max-w-2xl text-sm leading-6 text-gray-300 sm:text-base">
+            Monitor active subscribers, track renewal health, and wire NativeFlow into your product without a dashboard that feels busy.
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-400">
             Merchant&nbsp;
-            <span className="font-mono text-gray-400">{merchantAddress}</span>
+            <span className="font-mono text-gray-200">{merchantAddress}</span>
           </p>
         </div>
 
@@ -649,6 +647,6 @@ export default function MerchantDashboard() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
