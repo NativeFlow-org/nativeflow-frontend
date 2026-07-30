@@ -1,6 +1,7 @@
 'use client';
 
 import { useWallet } from '@/context/WalletContext';
+import AnimatedButton from '@/components/AnimatedButton';
 
 function truncateKey(key: string): string {
   if (key.length <= 8) return key;
@@ -35,7 +36,7 @@ export default function Header() {
 
             {/* Loading / Connecting */}
             {isLoading && (
-              <button
+              <AnimatedButton
                 disabled
                 className="relative inline-flex items-center gap-2 rounded-lg bg-gray-800 px-5 py-2 text-sm font-medium text-gray-400 cursor-wait"
               >
@@ -44,12 +45,12 @@ export default function Header() {
                   <span className="relative inline-flex h-3 w-3 rounded-full bg-purple-500" />
                 </span>
                 Connecting…
-              </button>
+              </AnimatedButton>
             )}
 
             {/* Connected */}
             {!isLoading && isConnected && publicKey && (
-              <button
+              <AnimatedButton
                 onClick={disconnect}
                 className="group relative inline-flex items-center gap-2 rounded-lg border border-white/10 bg-gray-800/60 px-4 py-2 text-sm font-medium text-gray-200 transition-all duration-300 hover:border-purple-500/40 hover:bg-gray-800 hover:scale-[1.03] active:scale-[0.97]"
               >
@@ -65,18 +66,18 @@ export default function Header() {
                 <span className="text-[10px] uppercase tracking-widest text-emerald-400/80">
                   Connected
                 </span>
-              </button>
+              </AnimatedButton>
             )}
 
             {/* Disconnected */}
             {!isLoading && !isConnected && (
-              <button
+              <AnimatedButton
                 onClick={connect}
                 className="group relative inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-purple-600 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition-all duration-300 hover:scale-[1.05] hover:shadow-purple-500/40 active:scale-[0.97]"
               >
                 <span className="pointer-events-none absolute -inset-0.5 rounded-lg bg-gradient-to-r from-purple-500 to-cyan-500 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-60" />
                 <span className="relative">Connect Wallet</span>
-              </button>
+              </AnimatedButton>
             )}
           </div>
         </div>
