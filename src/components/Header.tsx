@@ -23,6 +23,7 @@ export default function Header() {
             <span className="hidden sm:inline-block text-xs text-gray-500 tracking-wide">
               Decentralized Subscriptions
             </span>
+            <a href="/roadmap" className="ml-4 text-sm text-gray-300 hover:text-white transition">Roadmap</a>
           </div>
 
           {/* ---- Right: Wallet Button ---- */}
