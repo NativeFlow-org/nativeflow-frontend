@@ -172,25 +172,25 @@ export default function SubscribeForm() {
   return (
     <div className="relative w-full max-w-lg mx-auto">
       {/* Ambient glow behind the card */}
-      <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-br from-purple-600/20 via-transparent to-cyan-600/20 blur-2xl" />
+      <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/20 via-transparent to-cyan-500/15 blur-2xl" />
 
       <form
         onSubmit={handleSubmit}
-        className="relative bg-gray-800/50 backdrop-blur-lg rounded-2xl border border-white/10 p-8 shadow-2xl shadow-black/40 space-y-6"
+        className="relative space-y-6 rounded-2xl border border-border/60 bg-card/55 p-8 backdrop-blur-lg shadow-2xl shadow-black/40"
       >
         {/* ---- Header ------------------------------------------------ */}
         <div className="text-center space-y-1">
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="bg-gradient-to-r from-primary to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
             Create Subscription
           </h2>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-muted-foreground">
             Set up a recurring on-chain payment
           </p>
         </div>
 
         {/* ---- Merchant Wallet Address ------------------------------- */}
         <fieldset disabled={isProcessing} className="space-y-1.5">
-          <label htmlFor="merchant" className="block text-sm font-medium text-gray-300">
+          <label htmlFor="merchant" className="block text-sm font-medium text-foreground">
             Merchant Wallet Address
           </label>
           <input
@@ -201,12 +201,12 @@ export default function SubscribeForm() {
             placeholder="G..."
             spellCheck={false}
             autoComplete="off"
-            className={`w-full rounded-xl bg-gray-900/60 border px-4 py-3 text-sm text-gray-100 font-mono placeholder-gray-600 outline-none transition-all duration-200
-              ${validationErrors.merchant ? 'border-red-500/60 focus:ring-red-500/40' : 'border-white/10 focus:border-purple-500/50 focus:ring-purple-500/30'}
+            className={`w-full rounded-xl border px-4 py-3 text-sm font-mono text-foreground placeholder:text-muted-foreground outline-none transition-all duration-200
+              ${validationErrors.merchant ? 'border-destructive/60 focus:ring-destructive/40' : 'border-border/60 bg-background/60 focus:border-primary/50 focus:ring-primary/30'}
               focus:ring-2`}
           />
           {validationErrors.merchant && (
-            <p className="text-xs text-red-400 mt-1 animate-[fadeIn_0.2s_ease-out]">
+            <p className="mt-1 text-xs text-destructive animate-[fadeIn_0.2s_ease-out]">
               {validationErrors.merchant}
             </p>
           )}
@@ -214,16 +214,16 @@ export default function SubscribeForm() {
 
         {/* ---- Token Selector ---------------------------------------- */}
         <fieldset disabled={isProcessing} className="space-y-1.5">
-          <label htmlFor="token" className="block text-sm font-medium text-gray-300">
+          <label htmlFor="token" className="block text-sm font-medium text-foreground">
             Token
           </label>
           <select
             id="token"
             value={selectedToken}
             onChange={(e) => setSelectedToken(e.target.value)}
-            className="w-full rounded-xl bg-gray-900/60 border border-white/10 px-4 py-3 text-sm text-gray-100 outline-none transition-all duration-200 focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/30 appearance-none cursor-pointer"
+            className="w-full cursor-pointer appearance-none rounded-xl border border-border/60 bg-background/60 px-4 py-3 text-sm text-foreground outline-none transition-all duration-200 focus:border-primary/50 focus:ring-2 focus:ring-primary/30"
             style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M2 4l4 4 4-4'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2391a3c3' d='M2 4l4 4 4-4'/%3E%3C/svg%3E")`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'right 1rem center',
             }}
@@ -238,7 +238,7 @@ export default function SubscribeForm() {
 
         {/* ---- Amount ------------------------------------------------ */}
         <fieldset disabled={isProcessing} className="space-y-1.5">
-          <label htmlFor="amount" className="block text-sm font-medium text-gray-300">
+          <label htmlFor="amount" className="block text-sm font-medium text-foreground">
             Amount per Interval
           </label>
           <div className="relative">
