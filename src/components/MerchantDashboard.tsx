@@ -140,8 +140,7 @@ function StatCard({
   return (
     <div
       className={`
-        group relative bg-gray-800/50 backdrop-blur-lg rounded-xl
-        border border-white/10 p-6
+        group relative rounded-xl border border-border/60 bg-card/60 p-6 backdrop-blur-lg
         transition-all duration-300 ease-out
         hover:scale-[1.03] hover:border-white/20
         hover:shadow-2xl ${borderGlow[accentColor] ?? ''}
@@ -159,17 +158,17 @@ function StatCard({
       />
 
       <div className="flex items-start justify-between mb-4">
-        <div className="p-2 rounded-lg bg-white/5">{icon}</div>
+        <div className="rounded-lg bg-primary/10 p-2">{icon}</div>
         <div className="flex items-center gap-1">
           <TrendArrow direction={trend} />
-          <span className={`text-xs font-medium ${trendColors[accentColor] ?? 'text-gray-400'}`}>
+          <span className={`text-xs font-medium ${trendColors[accentColor] ?? 'text-muted-foreground'}`}>
             {trendLabel}
           </span>
         </div>
       </div>
 
-      <p className="text-sm text-gray-400 mb-1">{label}</p>
-      <p className="text-3xl font-bold text-white tracking-tight">{value}</p>
+      <p className="mb-1 text-sm text-muted-foreground">{label}</p>
+      <p className="text-3xl font-bold tracking-tight text-foreground">{value}</p>
     </div>
   );
 }
@@ -214,16 +213,16 @@ export default function MerchantDashboard() {
         {/*  Header                                                   */}
         {/* -------------------------------------------------------- */}
         <div className="space-y-2">
-          <p className="text-xs uppercase tracking-[0.26em] text-violet-300/70">Merchant portal</p>
-          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <p className="text-xs uppercase tracking-[0.26em] text-primary/70">Merchant portal</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Manage revenue without losing the room.
           </h1>
-          <p className="max-w-2xl text-sm leading-6 text-gray-300 sm:text-base">
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
             Monitor active subscribers, track renewal health, and wire NativeFlow into your product without a dashboard that feels busy.
           </p>
           <p className="text-sm text-gray-400">
             Merchant&nbsp;
-            <span className="font-mono text-gray-200">{merchantAddress}</span>
+            <span className="font-mono text-foreground">{merchantAddress}</span>
           </p>
         </div>
 
