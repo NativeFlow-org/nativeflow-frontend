@@ -1,10 +1,8 @@
-"use client";
-
-import React from 'react';
+import type { Metadata } from 'next';
 import RoadmapTimeline from '@/components/RoadmapTimeline';
 import Reveal from '@/components/Reveal';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Roadmap — NativeFlow',
   description: 'Project roadmap and milestones for NativeFlow',
 };
