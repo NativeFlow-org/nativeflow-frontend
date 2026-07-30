@@ -250,22 +250,22 @@ export default function SubscribeForm() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0.00"
-              className={`w-full rounded-xl bg-gray-900/60 border px-4 py-3 pr-16 text-sm text-gray-100 placeholder-gray-600 outline-none transition-all duration-200
-                ${validationErrors.amount ? 'border-red-500/60 focus:ring-red-500/40' : 'border-white/10 focus:border-purple-500/50 focus:ring-purple-500/30'}
+              className={`w-full rounded-xl border px-4 py-3 pr-16 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all duration-200
+                ${validationErrors.amount ? 'border-destructive/60 focus:ring-destructive/40' : 'border-border/60 bg-background/60 focus:border-primary/50 focus:ring-primary/30'}
                 focus:ring-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none`}
             />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 select-none">
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 select-none text-xs font-semibold text-muted-foreground">
               {token.symbol}
             </span>
           </div>
           {validationErrors.amount && (
-            <p className="text-xs text-red-400 mt-1">{validationErrors.amount}</p>
+            <p className="mt-1 text-xs text-destructive">{validationErrors.amount}</p>
           )}
         </fieldset>
 
         {/* ---- Interval ---------------------------------------------- */}
         <fieldset disabled={isProcessing} className="space-y-1.5">
-          <label htmlFor="interval" className="block text-sm font-medium text-gray-300">
+          <label htmlFor="interval" className="block text-sm font-medium text-foreground">
             Interval
           </label>
           <div className="relative">
@@ -277,28 +277,28 @@ export default function SubscribeForm() {
               value={interval}
               onChange={(e) => setInterval_(e.target.value)}
               placeholder="86400"
-              className={`w-full rounded-xl bg-gray-900/60 border px-4 py-3 pr-20 text-sm text-gray-100 placeholder-gray-600 outline-none transition-all duration-200
-                ${validationErrors.interval ? 'border-red-500/60 focus:ring-red-500/40' : 'border-white/10 focus:border-purple-500/50 focus:ring-purple-500/30'}
+              className={`w-full rounded-xl border px-4 py-3 pr-20 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all duration-200
+                ${validationErrors.interval ? 'border-destructive/60 focus:ring-destructive/40' : 'border-border/60 bg-background/60 focus:border-primary/50 focus:ring-primary/30'}
                 focus:ring-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none`}
             />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 select-none">
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 select-none text-xs font-semibold text-muted-foreground">
               seconds
             </span>
           </div>
           {intervalNum > 0 && (
-            <p className="text-xs text-gray-500 mt-1 flex items-center gap-1">
-              <span className="inline-block h-1 w-1 rounded-full bg-cyan-400/60" />
+            <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+              <span className="inline-block h-1 w-1 rounded-full bg-primary/60" />
               {interval} seconds = {humanDuration(intervalNum)}
             </p>
           )}
           {validationErrors.interval && (
-            <p className="text-xs text-red-400 mt-1">{validationErrors.interval}</p>
+            <p className="mt-1 text-xs text-destructive">{validationErrors.interval}</p>
           )}
         </fieldset>
 
         {/* ---- Keeper Bounty ----------------------------------------- */}
         <fieldset disabled={isProcessing} className="space-y-1.5">
-          <label htmlFor="keeperBounty" className="block text-sm font-medium text-gray-300">
+          <label htmlFor="keeperBounty" className="block text-sm font-medium text-foreground">
             Keeper Bounty
           </label>
           <div className="relative">
@@ -310,26 +310,26 @@ export default function SubscribeForm() {
               value={keeperBounty}
               onChange={(e) => setKeeperBounty(e.target.value)}
               placeholder="0.10"
-              className={`w-full rounded-xl bg-gray-900/60 border px-4 py-3 pr-16 text-sm text-gray-100 placeholder-gray-600 outline-none transition-all duration-200
-                ${validationErrors.keeperBounty ? 'border-red-500/60 focus:ring-red-500/40' : 'border-white/10 focus:border-purple-500/50 focus:ring-purple-500/30'}
+              className={`w-full rounded-xl border px-4 py-3 pr-16 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all duration-200
+                ${validationErrors.keeperBounty ? 'border-destructive/60 focus:ring-destructive/40' : 'border-border/60 bg-background/60 focus:border-primary/50 focus:ring-primary/30'}
                 focus:ring-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none`}
             />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 select-none">
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 select-none text-xs font-semibold text-muted-foreground">
               {token.symbol}
             </span>
           </div>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="mt-1 text-xs text-muted-foreground">
             Incentive paid to keeper bots for executing each payment cycle
           </p>
           {validationErrors.keeperBounty && (
-            <p className="text-xs text-red-400 mt-1">{validationErrors.keeperBounty}</p>
+            <p className="mt-1 text-xs text-destructive">{validationErrors.keeperBounty}</p>
           )}
         </fieldset>
 
         {/* ---- Step Progress Indicator ------------------------------- */}
         {(isProcessing || txStatus.step === 'success') && (
-          <div className="rounded-xl bg-gray-900/40 border border-white/5 p-4 space-y-3">
-            <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">
+          <div className="space-y-3 rounded-xl border border-border/60 bg-card/55 p-4">
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Transaction Progress
             </p>
 
@@ -346,9 +346,9 @@ export default function SubscribeForm() {
                   {/* Circle */}
                   <div
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all duration-500
-                      ${isDone ? 'bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/30' : ''}
-                      ${isActive ? 'bg-purple-500/20 text-purple-300 ring-2 ring-purple-500/40 animate-pulse' : ''}
-                      ${!isDone && !isActive ? 'bg-gray-800 text-gray-600 ring-1 ring-white/5' : ''}
+                      ${isDone ? 'bg-primary/20 text-primary ring-1 ring-primary/30' : ''}
+                      ${isActive ? 'animate-pulse bg-cyan-500/20 text-cyan-300 ring-2 ring-cyan-500/40' : ''}
+                      ${!isDone && !isActive ? 'bg-muted/30 text-muted-foreground ring-1 ring-border/60' : ''}
                     `}
                   >
                     {isDone ? (
@@ -363,17 +363,17 @@ export default function SubscribeForm() {
                   {/* Label */}
                   <span
                     className={`text-sm transition-colors duration-300
-                      ${isDone ? 'text-emerald-400' : ''}
-                      ${isActive ? 'text-purple-300' : ''}
-                      ${!isDone && !isActive ? 'text-gray-600' : ''}
+                      ${isDone ? 'text-primary' : ''}
+                      ${isActive ? 'text-cyan-300' : ''}
+                      ${!isDone && !isActive ? 'text-muted-foreground' : ''}
                     `}
                   >
                     {label}
                     {isActive && (
                       <span className="ml-2 inline-flex gap-0.5">
-                        <span className="inline-block h-1 w-1 rounded-full bg-purple-400 animate-bounce [animation-delay:0ms]" />
-                        <span className="inline-block h-1 w-1 rounded-full bg-purple-400 animate-bounce [animation-delay:150ms]" />
-                        <span className="inline-block h-1 w-1 rounded-full bg-purple-400 animate-bounce [animation-delay:300ms]" />
+                        <span className="inline-block h-1 w-1 rounded-full bg-primary animate-bounce [animation-delay:0ms]" />
+                        <span className="inline-block h-1 w-1 rounded-full bg-primary animate-bounce [animation-delay:150ms]" />
+                        <span className="inline-block h-1 w-1 rounded-full bg-primary animate-bounce [animation-delay:300ms]" />
                       </span>
                     )}
                   </span>
@@ -385,23 +385,23 @@ export default function SubscribeForm() {
 
         {/* ---- Success Result ---------------------------------------- */}
         {txStatus.step === 'success' && (
-          <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-4 space-y-2 animate-[fadeIn_0.4s_ease-out]">
-            <p className="text-sm font-semibold text-emerald-400 flex items-center gap-2">
+          <div className="space-y-2 rounded-xl border border-primary/20 bg-primary/10 p-4 animate-[fadeIn_0.4s_ease-out]">
+            <p className="flex items-center gap-2 text-sm font-semibold text-primary">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               Subscription Created Successfully
             </p>
             <div className="space-y-1 text-xs">
-              <p className="text-gray-400">
+              <p className="text-muted-foreground">
                 Approval TX:{' '}
-                <span className="font-mono text-gray-300">
+                <span className="font-mono text-foreground">
                   {truncateHash(txStatus.approvalTxHash)}
                 </span>
               </p>
-              <p className="text-gray-400">
+              <p className="text-muted-foreground">
                 Subscription TX:{' '}
-                <span className="font-mono text-gray-300">
+                <span className="font-mono text-foreground">
                   {truncateHash(txStatus.subscriptionTxHash)}
                 </span>
               </p>
@@ -409,7 +409,7 @@ export default function SubscribeForm() {
             <button
               type="button"
               onClick={resetForm}
-              className="mt-2 text-xs text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition-colors"
+              className="mt-2 text-xs text-primary underline underline-offset-2 transition-colors hover:text-cyan-300"
             >
               Create another subscription
             </button>
@@ -418,18 +418,18 @@ export default function SubscribeForm() {
 
         {/* ---- Error ------------------------------------------------- */}
         {txStatus.step === 'error' && (
-          <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-4 animate-[fadeIn_0.3s_ease-out]">
-            <p className="text-sm font-semibold text-red-400 flex items-center gap-2">
+          <div className="animate-[fadeIn_0.3s_ease-out] rounded-xl border border-destructive/20 bg-destructive/10 p-4">
+            <p className="flex items-center gap-2 text-sm font-semibold text-destructive">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               Transaction Failed
             </p>
-            <p className="text-xs text-red-300/80 mt-1 break-words">{txStatus.message}</p>
+            <p className="mt-1 break-words text-xs text-muted-foreground">{txStatus.message}</p>
             <button
               type="button"
               onClick={() => setTxStatus({ step: 'idle' })}
-              className="mt-2 text-xs text-gray-400 hover:text-gray-300 underline underline-offset-2 transition-colors"
+              className="mt-2 text-xs text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
             >
               Dismiss
             </button>
@@ -442,13 +442,13 @@ export default function SubscribeForm() {
           disabled={!canSubmit}
           className={`group relative w-full rounded-xl py-3.5 text-sm font-semibold transition-all duration-300
             ${canSubmit
-              ? 'bg-gradient-to-r from-purple-600 to-cyan-600 text-white shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98]'
-              : 'bg-gray-700/50 text-gray-500 cursor-not-allowed'
+              ? 'bg-gradient-to-r from-primary to-cyan-500 text-primary-foreground shadow-lg shadow-primary/20 hover:scale-[1.02] hover:shadow-primary/30 active:scale-[0.98]'
+              : 'bg-muted/30 text-muted-foreground cursor-not-allowed'
             }`}
         >
           {/* Glow effect on hover */}
           {canSubmit && (
-            <span className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-50" />
+            <span className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-primary to-cyan-500 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-50" />
           )}
           <span className="relative flex items-center justify-center gap-2">
             {isProcessing && (
