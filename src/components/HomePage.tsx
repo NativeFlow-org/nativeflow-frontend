@@ -11,15 +11,15 @@ import MerchantDashboard from '@/components/MerchantDashboard';
 /* ─────────────────────────────────────────────────────────
  * PAGE CONTENT STORYBOARD
  *
- * Static shell (nav / hero CTA) is visible immediately.
- * Secondary surfaces cascade in after the hero settles.
+ * Static shell is always visible.
+ * Motion layers drift continuously; content cascades in.
  *
- *    0ms   page shell visible + ambient background starts drifting
- *  120ms   hero eyebrow + headline fade up
- *  320ms   hero CTA row + KPI cards slide in
- *  520ms   control-plane panel appears from the right
- *  760ms   product surfaces reveal
- * 1080ms   closing band and link rail arrive
+ *    0ms   shell + ambient background
+ *  120ms   hero eyebrow + headline
+ *  320ms   CTA row + KPI row
+ *  520ms   floating control panel
+ *  760ms   product surfaces
+ * 1080ms   closing band
  * ───────────────────────────────────────────────────────── */
 
 const TIMING = {
@@ -30,20 +30,9 @@ const TIMING = {
   closing: 1080,
 };
 
-const HERO = {
-  spring: { type: 'spring' as const, stiffness: 340, damping: 28 },
-  offsetY: 18,
-};
-
-const PANEL = {
-  spring: { type: 'spring' as const, stiffness: 300, damping: 30 },
-  offsetX: 28,
-};
-
-const SURFACES = {
-  spring: { type: 'spring' as const, stiffness: 320, damping: 28 },
-  offsetY: 20,
-};
+const HERO = { spring: { type: 'spring' as const, stiffness: 340, damping: 28 }, offsetY: 18 };
+const PANEL = { spring: { type: 'spring' as const, stiffness: 300, damping: 30 }, offsetX: 28 };
+const SURFACES = { spring: { type: 'spring' as const, stiffness: 320, damping: 28 }, offsetY: 20 };
 
 const KPIS = [
   { label: 'Monthly volume', value: '$124.8k', delta: '+12.4%' },
@@ -74,18 +63,18 @@ function PersonaCard({
       viewport={{ once: true, amount: 0.35 }}
       transition={{ ...SURFACES.spring, delay }}
       whileHover={reduceMotion ? undefined : { y: -6, rotateX: 2, rotateY: -2 }}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
+      className="group relative overflow-hidden rounded-3xl border border-border/60 bg-card/60 p-6 backdrop-blur-xl"
       style={{ transformStyle: 'preserve-3d' }}
     >
-      <div className="absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-150 group-hover:opacity-100 bg-gradient-to-br from-cyan-500/10 via-transparent to-violet-500/10" />
+      <div className="absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-150 group-hover:opacity-100 bg-gradient-to-br from-primary/10 via-transparent to-cyan-500/10" />
       <div className="relative">
-        <p className="text-xs uppercase tracking-[0.28em] text-cyan-300/70">{eyebrow}</p>
-        <h3 className="mt-3 text-xl font-semibold tracking-tight text-white">{title}</h3>
-        <p className="mt-3 text-sm leading-6 text-gray-300">{body}</p>
-        <ul className="mt-5 space-y-2 text-sm text-gray-200/90">
+        <p className="text-xs uppercase tracking-[0.28em] text-primary/70">{eyebrow}</p>
+        <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground">{title}</h3>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">{body}</p>
+        <ul className="mt-5 space-y-2 text-sm text-foreground/90">
           {bullets.map((bullet) => (
             <li key={bullet} className="flex items-start gap-3">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
               <span>{bullet}</span>
             </li>
           ))}
@@ -113,22 +102,37 @@ function KPI({
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...SURFACES.spring, delay }}
-      className="rounded-2xl border border-white/10 bg-black/20 p-4"
+      className="rounded-2xl border border-border/60 bg-card/55 p-4"
     >
-      <p className="text-xs uppercase tracking-[0.24em] text-gray-400">{label}</p>
+      <p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{label}</p>
       <div className="mt-3 flex items-end justify-between gap-3">
-        <motion.p
-          initial={false}
-          animate={{ y: [0, -1, 0] }}
-          transition={reduceMotion ? { duration: 0 } : { duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums"
-        >
-          {value}
-        </motion.p>
-        <span className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
+        <p className="font-mono text-2xl font-semibold tracking-tight text-foreground tabular-nums">{value}</p>
+        <span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">
           {delta}
         </span>
       </div>
+    </motion.div>
+  );
+}
+
+function FloatingPill({
+  children,
+  className = '',
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      animate={reduceMotion ? {} : { y: [0, -7, 0], x: [0, 4, 0] }}
+      transition={{ duration: 5.5 + delay, repeat: Infinity, ease: 'easeInOut', delay }}
+      className={`rounded-full border border-border/60 bg-card/80 px-3 py-1 text-xs text-muted-foreground backdrop-blur-md ${className}`}
+    >
+      {children}
     </motion.div>
   );
 }
@@ -144,7 +148,6 @@ export default function HomePage() {
     timers.push(setTimeout(() => setStage(3), TIMING.panel));
     timers.push(setTimeout(() => setStage(4), TIMING.surfaces));
     timers.push(setTimeout(() => setStage(5), TIMING.closing));
-
     return () => timers.forEach(clearTimeout);
   }, []);
 
@@ -154,29 +157,25 @@ export default function HomePage() {
     <>
       <Header />
 
-      <main className="relative overflow-hidden bg-[#090b12] pt-20 text-white">
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          initial={false}
-        >
+      <main className="relative overflow-hidden bg-background pt-20 text-foreground">
+        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" initial={false}>
           <motion.div
-            className="absolute -top-32 left-[-8rem] h-80 w-80 rounded-full bg-cyan-500/20 blur-[120px]"
+            className="absolute -top-32 left-[-8rem] h-80 w-80 rounded-full bg-primary/20 blur-[120px]"
             animate={reduceMotion ? {} : { x: [0, 18, 0], y: [0, 10, 0], scale: [1, 1.03, 1] }}
             transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
-            className="absolute top-8 right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-violet-500/20 blur-[150px]"
+            className="absolute top-8 right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-cyan-500/20 blur-[150px]"
             animate={reduceMotion ? {} : { x: [0, -14, 0], y: [0, 16, 0], scale: [1, 1.04, 1] }}
             transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
-            className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]"
+            className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-violet-500/15 blur-[120px]"
             animate={reduceMotion ? {} : { y: [0, 14, 0], scale: [1, 1.06, 1] }}
             transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
           />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:72px_72px] opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#090b12]/10 to-[#090b12]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/10 to-background" />
         </motion.div>
 
         <section className="relative mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-6 lg:px-8">
@@ -187,8 +186,8 @@ export default function HomePage() {
               transition={HERO.spring}
               className="space-y-8"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-xs font-medium text-cyan-200">
-                <span className="h-2 w-2 rounded-full bg-cyan-400" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-2 text-xs font-medium text-primary">
+                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
                 On-chain recurring payments for Stellar
               </div>
 
@@ -197,7 +196,7 @@ export default function HomePage() {
                   initial={false}
                   animate={pageVisible(1) ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
                   transition={{ ...HERO.spring, delay: 0.08 }}
-                  className="max-w-3xl text-5xl font-semibold tracking-[-0.06em] text-white sm:text-6xl lg:text-7xl"
+                  className="max-w-3xl text-5xl font-semibold tracking-[-0.06em] text-foreground sm:text-6xl lg:text-7xl"
                 >
                   The subscription rail for products that need trust, not checkout clutter.
                 </motion.h1>
@@ -205,7 +204,7 @@ export default function HomePage() {
                   initial={false}
                   animate={pageVisible(1) ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                   transition={{ ...HERO.spring, delay: 0.16 }}
-                  className="max-w-2xl text-base leading-8 text-gray-300 sm:text-lg"
+                  className="max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
                 >
                   NativeFlow gives subscribers a clean on-chain flow, merchants a revenue console, and developers a typed integration surface for contracts, indexers, and wallet state.
                 </motion.p>
@@ -219,13 +218,13 @@ export default function HomePage() {
               >
                 <AnimatedButton
                   onClick={() => document.getElementById('surfaces')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_12px_40px_rgba(255,255,255,0.12)] transition-colors hover:bg-cyan-100"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_12px_40px_rgba(57,105,255,0.18)] transition-colors hover:bg-primary/90"
                 >
                   Explore the product
                 </AnimatedButton>
                 <Link
                   href="/roadmap"
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/20 hover:bg-white/10"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border/60 bg-card/60 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-border hover:bg-card"
                 >
                   View roadmap
                 </Link>
@@ -248,42 +247,46 @@ export default function HomePage() {
               animate={pageVisible(3) ? { opacity: 1, x: 0 } : { opacity: 0, x: PANEL.offsetX }}
               transition={PANEL.spring}
             >
-              <div className="rounded-[32px] border border-white/10 bg-white/5 p-4 shadow-2xl shadow-black/30 backdrop-blur-xl">
+              <div className="relative rounded-[32px] border border-border/60 bg-card/55 p-4 shadow-2xl shadow-black/30 backdrop-blur-xl">
+                <FloatingPill className="absolute left-6 top-5" delay={0.1}>Cross-chain ready</FloatingPill>
+                <FloatingPill className="absolute right-5 top-24" delay={0.35}>Live indexer</FloatingPill>
+                <FloatingPill className="absolute bottom-6 left-10" delay={0.55}>Auto renewals</FloatingPill>
+
                 <motion.div
                   animate={reduceMotion ? {} : { y: [0, -5, 0] }}
                   transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="rounded-[28px] border border-white/10 bg-[#0f1220]/90 p-5"
+                  className="rounded-[28px] border border-border/60 bg-background/90 p-5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.26em] text-gray-400">NativeFlow control plane</p>
-                      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white">Recurring revenue, visually calm.</h2>
+                      <p className="text-xs uppercase tracking-[0.26em] text-muted-foreground">NativeFlow control plane</p>
+                      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Recurring revenue, visually calm.</h2>
                     </div>
                     <motion.div
                       animate={reduceMotion ? {} : { scale: [1, 1.04, 1] }}
                       transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300"
+                      className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                     >
                       Live
                     </motion.div>
                   </div>
 
                   <div className="mt-6 grid gap-3">
-                    <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-                      <div className="flex items-center justify-between text-sm text-gray-300">
+                    <div className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                      <div className="flex items-center justify-between text-sm text-muted-foreground">
                         <span>Subscriber flow</span>
-                        <span className="font-mono text-white tabular-nums">02 / 02</span>
+                        <span className="font-mono text-foreground tabular-nums">02 / 02</span>
                       </div>
                       <div className="mt-4 grid gap-2">
-                        <div className="h-2 rounded-full bg-white/10">
+                        <div className="h-2 rounded-full bg-border/60">
                           <motion.div
-                            className="h-2 rounded-full bg-gradient-to-r from-cyan-400 to-violet-400"
+                            className="h-2 rounded-full bg-gradient-to-r from-primary to-cyan-400"
                             initial={{ width: '18%' }}
                             animate={{ width: pageVisible(3) ? '76%' : '18%' }}
                             transition={{ duration: 0.9, ease: 'easeOut' }}
                           />
                         </div>
-                        <div className="flex items-center justify-between text-xs text-gray-400">
+                        <div className="flex items-center justify-between text-xs text-muted-foreground">
                           <span>Approve token spend</span>
                           <span>Subscription created</span>
                         </div>
@@ -292,7 +295,7 @@ export default function HomePage() {
 
                     <div className="grid gap-3 sm:grid-cols-3">
                       {[
-                        { label: 'Revenue', value: '$124.8k', delta: '+12.4% 30d', tint: 'text-emerald-300' },
+                        { label: 'Revenue', value: '$124.8k', delta: '+12.4% 30d', tint: 'text-primary' },
                         { label: 'Renewals', value: '96.7%', delta: 'Success rate', tint: 'text-cyan-300' },
                         { label: 'Merchants', value: '42', delta: 'Active now', tint: 'text-violet-300' },
                       ].map((item, index) => (
@@ -301,10 +304,10 @@ export default function HomePage() {
                           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                           animate={pageVisible(3) ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
                           transition={{ ...SURFACES.spring, delay: 0.34 + index * 0.08 }}
-                          className="rounded-2xl border border-white/10 bg-black/20 p-4"
+                          className="rounded-2xl border border-border/60 bg-muted/20 p-4"
                         >
-                          <p className="text-xs uppercase tracking-[0.24em] text-gray-400">{item.label}</p>
-                          <p className="mt-3 font-mono text-xl font-semibold tabular-nums text-white">{item.value}</p>
+                          <p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{item.label}</p>
+                          <p className="mt-3 font-mono text-xl font-semibold tabular-nums text-foreground">{item.value}</p>
                           <p className={`mt-1 text-xs ${item.tint}`}>{item.delta}</p>
                         </motion.div>
                       ))}
@@ -324,10 +327,10 @@ export default function HomePage() {
           >
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-cyan-300/70">Built for the whole protocol</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white">Three surfaces, one system.</h2>
+                <p className="text-xs uppercase tracking-[0.3em] text-primary/70">Built for the whole protocol</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">Three surfaces, one system.</h2>
               </div>
-              <p className="hidden max-w-lg text-sm leading-6 text-gray-400 lg:block">
+              <p className="hidden max-w-lg text-sm leading-6 text-muted-foreground lg:block">
                 Borrowing the Everswap feel, but tuned for subscriptions: the experience should read like infrastructure, not a dashboard of random widgets.
               </p>
             </div>
@@ -369,18 +372,18 @@ export default function HomePage() {
             <motion.div
               whileHover={reduceMotion ? undefined : { y: -4 }}
               transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-              className="rounded-[32px] border border-white/10 bg-white/5 p-4 backdrop-blur-xl"
+              className="rounded-[32px] border border-border/60 bg-card/55 p-4 backdrop-blur-xl"
             >
-              <div className="rounded-[28px] border border-white/10 bg-[#0d1020] p-6 sm:p-8">
+              <div className="rounded-[28px] border border-border/60 bg-background/90 p-6 sm:p-8">
                 <div className="mb-6 flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.26em] text-cyan-300/70">Subscriber surface</p>
-                    <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Create a subscription</h2>
+                    <p className="text-xs uppercase tracking-[0.26em] text-primary/70">Subscriber surface</p>
+                    <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">Create a subscription</h2>
                   </div>
                   <motion.span
                     animate={reduceMotion ? {} : { opacity: [0.72, 1, 0.72] }}
                     transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300"
+                    className="rounded-full border border-border/60 bg-card/60 px-3 py-1 text-xs text-muted-foreground"
                   >
                     Step 1 of 2
                   </motion.span>
@@ -392,17 +395,17 @@ export default function HomePage() {
             <motion.div
               whileHover={reduceMotion ? undefined : { y: -4 }}
               transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-              className="rounded-[32px] border border-white/10 bg-white/5 p-4 backdrop-blur-xl"
+              className="rounded-[32px] border border-border/60 bg-card/55 p-4 backdrop-blur-xl"
             >
-              <div className="rounded-[28px] border border-white/10 bg-[#0d1020] p-6 sm:p-8">
+              <div className="rounded-[28px] border border-border/60 bg-background/90 p-6 sm:p-8">
                 <div className="mb-6 flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.26em] text-violet-300/70">Merchant surface</p>
-                    <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Revenue and renewal control</h2>
+                    <p className="text-xs uppercase tracking-[0.26em] text-cyan-300/70">Merchant surface</p>
+                    <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">Revenue and renewal control</h2>
                   </div>
                   <Link
                     href="/roadmap"
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300 transition-colors hover:border-white/20 hover:bg-white/10"
+                    className="rounded-full border border-border/60 bg-card/60 px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-border hover:bg-card"
                   >
                     Open roadmap
                   </Link>
@@ -419,25 +422,25 @@ export default function HomePage() {
           transition={SURFACES.spring}
           className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8"
         >
-          <div className="rounded-[32px] border border-white/10 bg-gradient-to-r from-cyan-500/10 via-white/5 to-violet-500/10 px-6 py-8 sm:px-8">
+          <div className="rounded-[32px] border border-border/60 bg-gradient-to-r from-primary/10 via-card/60 to-cyan-500/10 px-6 py-8 sm:px-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="text-xs uppercase tracking-[0.3em] text-cyan-300/70">Next step</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white">Treat the homepage like a product launch, not a dashboard shell.</h2>
-                <p className="mt-3 text-sm leading-6 text-gray-300">
-                  The everswap-inspired structure gives NativeFlow a sharper first impression, while the form and merchant surfaces remain ready for the real protocol data.
+                <p className="text-xs uppercase tracking-[0.3em] text-primary/70">Next step</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">Treat the homepage like a product launch, not a dashboard shell.</h2>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  The Everswap-inspired structure gives NativeFlow a sharper first impression, while the form and merchant surfaces remain ready for the real protocol data.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <AnimatedButton
                   onClick={() => document.getElementById('surfaces')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-cyan-100"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
                 >
                   Try the flows
                 </AnimatedButton>
                 <Link
                   href="/roadmap"
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/10 bg-black/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/20 hover:bg-white/10"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border/60 bg-card/60 px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-border hover:bg-card"
                 >
                   Roadmap
                 </Link>
