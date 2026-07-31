@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import MotionProvider from "@/components/MotionProvider";
 
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -43,8 +44,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${interMono.variable} h-full antialiased dark`}>
-      <body className="min-h-full flex flex-col bg-[#0a0a0f] text-gray-100">
-        <ErrorBoundary>{children}</ErrorBoundary>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <ErrorBoundary>
+          <MotionProvider>{children}</MotionProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );

@@ -140,8 +140,7 @@ function StatCard({
   return (
     <div
       className={`
-        group relative bg-gray-800/50 backdrop-blur-lg rounded-xl
-        border border-white/10 p-6
+        group relative rounded-xl border border-border/60 bg-card/60 p-6 backdrop-blur-lg
         transition-all duration-300 ease-out
         hover:scale-[1.03] hover:border-white/20
         hover:shadow-2xl ${borderGlow[accentColor] ?? ''}
@@ -159,17 +158,17 @@ function StatCard({
       />
 
       <div className="flex items-start justify-between mb-4">
-        <div className="p-2 rounded-lg bg-white/5">{icon}</div>
+        <div className="rounded-lg bg-primary/10 p-2">{icon}</div>
         <div className="flex items-center gap-1">
           <TrendArrow direction={trend} />
-          <span className={`text-xs font-medium ${trendColors[accentColor] ?? 'text-gray-400'}`}>
+          <span className={`text-xs font-medium ${trendColors[accentColor] ?? 'text-muted-foreground'}`}>
             {trendLabel}
           </span>
         </div>
       </div>
 
-      <p className="text-sm text-gray-400 mb-1">{label}</p>
-      <p className="text-3xl font-bold text-white tracking-tight">{value}</p>
+      <p className="mb-1 text-sm text-muted-foreground">{label}</p>
+      <p className="text-3xl font-bold tracking-tight text-foreground">{value}</p>
     </div>
   );
 }
@@ -208,24 +207,22 @@ export default function MerchantDashboard() {
   };
 
   return (
-    <section className="min-h-screen bg-gray-950 text-white px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-10">
+    <div className="space-y-10">
+      <div className="mx-auto max-w-7xl space-y-10">
         {/* -------------------------------------------------------- */}
         {/*  Header                                                   */}
         {/* -------------------------------------------------------- */}
         <div className="space-y-2">
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
-              Merchant Portal
-            </span>
+          <p className="text-xs uppercase tracking-[0.26em] text-primary/70">Merchant portal</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Manage revenue without losing the room.
           </h1>
-          <p className="text-gray-400 text-lg max-w-2xl">
-            Manage your subscription revenue, monitor active subscribers, and
-            integrate NativeFlow into your application.
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+            Monitor active subscribers, track renewal health, and wire NativeFlow into your product without a dashboard that feels busy.
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-400">
             Merchant&nbsp;
-            <span className="font-mono text-gray-400">{merchantAddress}</span>
+            <span className="font-mono text-foreground">{merchantAddress}</span>
           </p>
         </div>
 
@@ -307,16 +304,16 @@ export default function MerchantDashboard() {
         {/*  Active Subscriptions Table                               */}
         {/* -------------------------------------------------------- */}
         <div className="space-y-4">
-          <h2 className="text-xl font-semibold text-white">
+          <h2 className="text-xl font-semibold text-foreground">
             Active Subscriptions
           </h2>
 
-          <div className="bg-gray-800/30 rounded-xl border border-white/10 overflow-hidden">
+          <div className="overflow-hidden rounded-xl border border-border/60 bg-card/55">
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
                 <thead>
-                  <tr className="border-b border-white/10 bg-white/[0.03]">
-                    <th className="px-6 py-4 font-medium text-gray-400 uppercase tracking-wider text-xs">
+                  <tr className="border-b border-border/60 bg-background/20">
+                    <th className="px-6 py-4 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                       Subscriber
                     </th>
                     <th className="px-6 py-4 font-medium text-gray-400 uppercase tracking-wider text-xs">
@@ -336,36 +333,36 @@ export default function MerchantDashboard() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-border/40">
                   {MOCK_SUBSCRIPTIONS.map((sub, idx) => (
                     <tr
                       key={sub.id}
                       className={`
-                        transition-colors duration-200 hover:bg-white/[0.04]
-                        ${idx % 2 === 1 ? 'bg-white/[0.02]' : ''}
+                        transition-colors duration-200 hover:bg-muted/30
+                        ${idx % 2 === 1 ? 'bg-background/20' : ''}
                       `}
                     >
-                      <td className="px-6 py-4 font-mono text-gray-300 whitespace-nowrap">
+                      <td className="whitespace-nowrap px-6 py-4 font-mono text-muted-foreground">
                         {sub.subscriber}
                       </td>
-                      <td className="px-6 py-4 text-gray-300 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 text-xs font-medium">
+                      <td className="whitespace-nowrap px-6 py-4 text-foreground">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/30 px-2.5 py-0.5 text-xs font-medium">
                           {sub.token}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-white font-medium whitespace-nowrap">
+                      <td className="whitespace-nowrap px-6 py-4 font-medium text-foreground">
                         {sub.amount}
                       </td>
-                      <td className="px-6 py-4 text-gray-400 whitespace-nowrap">
+                      <td className="whitespace-nowrap px-6 py-4 text-muted-foreground">
                         {sub.interval}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+                          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                           {sub.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-gray-400 whitespace-nowrap">
+                      <td className="whitespace-nowrap px-6 py-4 text-muted-foreground">
                         {sub.nextCharge}
                       </td>
                     </tr>
@@ -381,11 +378,11 @@ export default function MerchantDashboard() {
         {/* -------------------------------------------------------- */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* ---- Quick Integration -------------------------------- */}
-          <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl border border-white/10 p-6 space-y-5">
+          <div className="space-y-5 rounded-xl border border-border/60 bg-card/55 p-6 backdrop-blur-lg">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-purple-500/10">
+              <div className="rounded-lg bg-primary/10 p-2">
                 <svg
-                  className="w-5 h-5 text-purple-400"
+                  className="h-5 w-5 text-primary"
                   fill="none"
                   viewBox="0 0 24 24"
                   strokeWidth={1.8}
@@ -398,18 +395,18 @@ export default function MerchantDashboard() {
                   />
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-foreground">
                 Quick Integration
               </h3>
             </div>
 
             {/* Checkout link */}
             <div className="space-y-2">
-              <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+              <label className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Checkout Link
               </label>
               <div className="flex items-center gap-2">
-                <div className="flex-1 bg-gray-900/60 rounded-lg border border-white/5 px-4 py-2.5 font-mono text-sm text-cyan-300 truncate">
+                <div className="flex-1 truncate rounded-lg border border-border/60 bg-background/60 px-4 py-2.5 font-mono text-sm text-primary">
                   {CHECKOUT_LINK}
                 </div>
                 <button
@@ -419,8 +416,8 @@ export default function MerchantDashboard() {
                     transition-all duration-200 cursor-pointer
                     ${
                       linkCopied
-                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                        : 'bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 hover:text-white'
+                        ? 'border border-primary/30 bg-primary/10 text-primary'
+                        : 'border border-border/60 bg-card/60 text-muted-foreground hover:bg-card hover:text-foreground'
                     }
                   `}
                 >
@@ -649,6 +646,6 @@ export default function MerchantDashboard() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
