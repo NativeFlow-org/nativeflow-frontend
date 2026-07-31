@@ -1,74 +1,87 @@
 @import "tailwindcss";
 
+/* ─── Gleec Design System — Phase 1: Foundation & Tokens ─── */
+
 @layer base {
   :root {
-    --background: oklch(0.985 0.006 230);
-    --foreground: oklch(0.16 0.015 230);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.16 0.015 230);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.16 0.015 230);
-    --primary: oklch(0.53 0.16 220);
-    --primary-foreground: oklch(0.98 0 0);
-    --secondary: oklch(0.95 0.01 230);
-    --secondary-foreground: oklch(0.16 0.015 230);
-    --muted: oklch(0.94 0.01 230);
-    --muted-foreground: oklch(0.45 0.01 230);
-    --accent: oklch(0.92 0.02 220);
-    --accent-foreground: oklch(0.16 0.015 230);
-    --destructive: oklch(0.55 0.22 25);
-    --destructive-foreground: oklch(0.98 0 0);
-    --border: oklch(0.90 0.01 230);
-    --input: oklch(0.96 0.01 230);
-    --ring: oklch(0.53 0.16 220);
+    /* Core palette */
+    --brand-obsidian: #020617;
+    --brand-navy: #0a1628;
+    --brand-navy-light: #0f172a;
+    --brand-cyan: #22d3ee;
+    --brand-cyan-dim: #0891b2;
+    --brand-cyan-glow: rgba(34, 211, 238, 0.35);
+
+    /* Semantic tokens — dark fintech theme */
+    --background: #020617;
+    --foreground: #f1f5f9;
+    --card: rgba(15, 23, 42, 0.6);
+    --card-foreground: #f1f5f9;
+    --popover: #0f172a;
+    --popover-foreground: #f1f5f9;
+    --primary: #22d3ee;
+    --primary-foreground: #020617;
+    --secondary: rgba(15, 23, 42, 0.8);
+    --secondary-foreground: #cbd5e1;
+    --muted: rgba(30, 41, 59, 0.6);
+    --muted-foreground: #64748b;
+    --accent: rgba(34, 211, 238, 0.1);
+    --accent-foreground: #22d3ee;
+    --destructive: #ef4444;
+    --destructive-foreground: #fef2f2;
+    --border: rgba(255, 255, 255, 0.1);
+    --input: rgba(255, 255, 255, 0.05);
+    --ring: #22d3ee;
     --radius: 0.75rem;
-    --accent-cyan: oklch(0.74 0.14 195);
-    --accent-violet: oklch(0.72 0.16 275);
+    --accent-cyan: #22d3ee;
+    --accent-violet: #818cf8;
+
+    /* Glass & glow utilities */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(15, 23, 42, 0.5);
+    --shadow-glow: 0 0 24px -4px var(--brand-cyan-glow);
+    --shadow-glow-sm: 0 0 12px -2px var(--brand-cyan-glow);
+    --shadow-glow-lg: 0 0 48px -8px var(--brand-cyan-glow);
   }
 
-  .dark {
-    --background: oklch(0.12 0.02 230);
-    --foreground: oklch(0.96 0.01 230);
-    --card: oklch(0.18 0.025 230);
-    --card-foreground: oklch(0.96 0.01 230);
-    --popover: oklch(0.20 0.03 230);
-    --popover-foreground: oklch(0.96 0.01 230);
-    --primary: oklch(0.74 0.16 220);
-    --primary-foreground: oklch(0.10 0 0);
-    --secondary: oklch(0.22 0.02 230);
-    --secondary-foreground: oklch(0.96 0.01 230);
-    --muted: oklch(0.20 0.015 230);
-    --muted-foreground: oklch(0.66 0.015 230);
-    --accent: oklch(0.25 0.03 220);
-    --accent-foreground: oklch(0.96 0.01 230);
-    --destructive: oklch(0.65 0.22 25);
-    --destructive-foreground: oklch(0.98 0 0);
-    --border: oklch(0.27 0.02 230);
-    --input: oklch(0.18 0.025 230);
-    --ring: oklch(0.74 0.16 220);
-    --radius: 0.75rem;
-    --accent-cyan: oklch(0.74 0.14 195);
-    --accent-violet: oklch(0.72 0.16 275);
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     min-height: 100%;
-    background:
-      radial-gradient(circle at 10% 0%, color-mix(in oklch, var(--primary) 22%, transparent) 0, transparent 28rem),
-      radial-gradient(circle at 90% 10%, color-mix(in oklch, var(--accent-violet) 20%, transparent) 0, transparent 24rem),
-      linear-gradient(180deg, color-mix(in oklch, var(--background) 88%, black 12%) 0%, var(--background) 42%, color-mix(in oklch, var(--background) 96%, white 4%) 100%);
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(34, 211, 238, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 50%, rgba(15, 23, 42, 0.9) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(8, 145, 178, 0.05) 0%, transparent 60%);
     color: var(--foreground);
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
   }
 
   input:focus,
-  select:focus {
+  select:focus,
+  textarea:focus {
     outline: none;
-    box-shadow: 0 0 0 2px color-mix(in oklch, var(--ring) 30%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 30%, transparent);
+  }
+
+  /* Focus-visible for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
 @theme inline {
+  /* Semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -88,64 +101,84 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* Brand palette */
+  --color-brand-dark: var(--brand-obsidian);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-light: var(--brand-navy-light);
+  --color-brand-primary: var(--brand-cyan);
+  --color-brand-primary-dim: var(--brand-cyan-dim);
+  --color-glass-border: var(--glass-border);
+  --color-glass-bg: var(--glass-bg);
+
+  /* Glow shadows */
+  --shadow-glow: var(--shadow-glow);
+  --shadow-glow-sm: var(--shadow-glow-sm);
+  --shadow-glow-lg: var(--shadow-glow-lg);
+
+  /* Typography */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* 4px/8px spacing grid — explicit token aliases */
+  --spacing-grid-1: 0.25rem;  /* 4px */
+  --spacing-grid-2: 0.5rem;     /* 8px */
+  --spacing-grid-3: 0.75rem;    /* 12px */
+  --spacing-grid-4: 1rem;       /* 16px */
+  --spacing-grid-6: 1.5rem;     /* 24px */
+  --spacing-grid-8: 2rem;       /* 32px */
 }
 
-/* Custom scrollbar */
+/* ─── Custom scrollbar — dark fintech theme ─── */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: color-mix(in oklch, var(--foreground) 4%, transparent);
+  background: var(--brand-obsidian);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklch, var(--foreground) 12%, transparent);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklch, var(--foreground) 24%, transparent);
+  background: rgba(34, 211, 238, 0.35);
 }
 
-/* Gradient text utility */
-.text-gradient {
-  background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) var(--brand-obsidian);
 }
 
-/* Glassmorphic card */
-.glass-card {
-  background: color-mix(in oklch, var(--card) 86%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
+/* ─── Utility classes ─── */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
 }
 
-/* Glow effect for buttons */
-.btn-glow {
-  position: relative;
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
 }
 
-.btn-glow::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: -1;
-  filter: blur(12px);
+.shadow-glow-sm {
+  box-shadow: var(--shadow-glow-sm);
 }
 
-.btn-glow:hover::before {
-  opacity: 0.6;
+.shadow-glow-lg {
+  box-shadow: var(--shadow-glow-lg);
+}
+
+.bg-radial-depth {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(34, 211, 238, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(15, 23, 42, 0.9) 0%, transparent 70%);
 }
 
 /* Pulse animation for status dots */
@@ -168,7 +201,7 @@
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -214,31 +247,12 @@
   animation: shimmer 2s ease-in-out infinite;
 }
 
-/* Background grid pattern */
+/* Background grid pattern — dark theme */
 .bg-grid {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
-}
-
-/* Gradient border */
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  -webkit-mask-composite: xor;
-  pointer-events: none;
 }
 
 /* Spin animation for loading */
